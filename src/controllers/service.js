@@ -1,8 +1,10 @@
 import Service from '../models/ModelService.js';
 import Unit from '../models/ModelUnit.js';
+import { Op } from 'sequelize';
 
 export const getService = async (req, res) => {
   try {
+    const search = req.query.search || '';
     const { rows: response, count: total } = await Service.findAndCountAll({
       attributes: [
         'uuid',
@@ -24,6 +26,11 @@ export const getService = async (req, res) => {
         },
       ],
       order: [['createdAt', 'DESC']],
+      where: {
+        name: {
+          [Op.like]: `%${search}%`,
+        },
+      },
     });
 
     return res.status(200).json({ response, total });

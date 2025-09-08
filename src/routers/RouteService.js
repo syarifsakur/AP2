@@ -8,14 +8,14 @@ import {
   updateService,
 } from '../controllers/service.js';
 // import { schemaCredit } from '../validat ions/SchemaCredit.js';
-// import verifyToken from '../middlewares/VerifyToken.js';
+import verifyToken from '../middlewares/VerifyToken.js';
 
 const router = express.Router();
 
-router.get('/', getService);
-router.get('/:id', getServiceById);
+router.get('/', verifyToken, getService);
+router.get('/:id', verifyToken, getServiceById);
 router.post('/create', createService);
 router.patch('update/:id', updateService);
-router.delete('/delete/:id', deleteService);
+router.delete('/delete/:id', verifyToken, deleteService);
 
 export default router;

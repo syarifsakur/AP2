@@ -1,10 +1,12 @@
 import Part from '../models/ModelPart.js';
 import path from 'path';
 import fs from 'fs';
+import { Op } from 'sequelize';
 
 // user
 export const getPart = async (req, res) => {
   try {
+    const search = req.query.search || '';
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 5;
     const offset = (page - 1) * limit;
@@ -18,6 +20,11 @@ export const getPart = async (req, res) => {
         'img',
         'path_img',
       ],
+      where: {
+        name_part: {
+          [Op.like]: `%${search}%`,
+        },
+      },
       offset: offset,
       limit: limit,
       order: [['createdAt', 'DESC']],
@@ -27,7 +34,35 @@ export const getPart = async (req, res) => {
 
     return res.status(200).json({ response, totalPage, total, page });
   } catch (error) {
+    console.log(error);
     return res.status(500).json(error);
+  }
+};
+
+// admin
+export const getPartById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const response = await Part.findByPk(id, {
+      attributes: [
+        'uuid',
+        'no_part',
+        'name_part',
+        'size',
+        'price',
+        'img',
+        'path_img',
+      ],
+    });
+
+    if (!response) {
+      return res.status(404).json({ meesage: 'Part Tidak Ditemukan !' });
+    }
+
+    return res.status(200).json({ response });
+  } catch (error) {
+    return res.status(500).json(errorr);
   }
 };
 

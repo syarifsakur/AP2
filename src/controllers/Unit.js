@@ -90,20 +90,6 @@ export const getAllUnits = async (req, res) => {
           label: 'Kapasitas Mesin',
           value: unit.machine?.machine_capacity || 'N/A',
         },
-        // { label: 'Daya Maksimum', value: unit.machine?.max_power || 'N/A' },
-        // { label: 'Berat', value: unit.Dimensions?.curb_weight || 'N/A' },
-        // {
-        //   label: 'Kapasitas Tangki',
-        //   value: unit.Capacity?.fuel_tank_capacity || 'N/A',
-        // },
-        // {
-        //   label: "Tipe Baterai",
-        //   value: unit.Electricity?.battery_type || "N/A",
-        // },
-        // {
-        //   label: "Sistem Pengapian",
-        //   value: unit.Electricity?.ignition_system || "N/A",
-        // },
       ],
     }));
 

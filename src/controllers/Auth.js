@@ -107,6 +107,38 @@ export const refreshTokenAuth = async (req, res) => {
   }
 };
 
+export const changePassword = async (req, res) => {
+  try {
+    const { password_new, password_old } = req.body;
+    const { userId } = req;
+
+    const user = await Admin.findByPk(userId);
+
+    const isMatch = await bcrypt.compare(password_old, user.password);
+
+    if (!isMatch)
+      return res.status(400).json({ password_old: 'Password anda salah.' });
+
+    const salt = await bcrypt.genSalt();
+    const hashPassword = await bcrypt.hash(password_new, salt);
+
+    await Admin.update(
+      {
+        password: hashPassword,
+      },
+      {
+        where: {
+          uuid: userId,
+        },
+      }
+    );
+
+    return res.status(200).json({ message: 'Password berhasil diubah.' });
+  } catch (error) {
+    return res.status(500).json(error);
+  }
+};
+
 export const logout = async (req, res) => {
   const { userId } = req;
 

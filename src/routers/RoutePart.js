@@ -4,16 +4,18 @@ import {
   createPart,
   deletePart,
   getPart,
+  getPartById,
   updatePart,
 } from '../controllers/part.js';
 // import { schemaCredit } from '../validations/SchemaCredit.js';
-// import verifyToken from '../middlewares/VerifyToken.js';
+import verifyToken from '../middlewares/VerifyToken.js';
 
 const router = express.Router();
 
 router.get('/', getPart);
-router.post('/create', createPart);
-router.patch('/update/:id', updatePart);
-router.delete('/delete/:id', deletePart);
+router.get('/:id', getPartById);
+router.post('/create', verifyToken, createPart);
+router.patch('/update/:id', verifyToken, updatePart);
+router.delete('/delete/:id', verifyToken, deletePart);
 
 export default router;
